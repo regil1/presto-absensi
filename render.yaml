@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: presto-absensi
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_ID
+        sync: false
+      - key: ADMIN_PASS
+        sync: false
+      - key: DOSEN_ID
+        sync: false
+      - key: DOSEN_PASS
+        sync: false
+      - key: DOSEN2_ID
+        sync: false
+      - key: DOSEN2_PASS
+        sync: false
+      - key: MHS_ID
+        sync: false
+      - key: MHS_PASS
+        sync: false

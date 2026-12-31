@@ -1,0 +1,14 @@
+{
+  "name": "presto-absensi",
+  "version": "1.4.0",
+  "description": "Sistem Absen Mahasiswa Berbasis QR Code (RBAC + Panel Akun Dosen & Mahasiswa)",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node --watch server/server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}

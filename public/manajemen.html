@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Manajemen Akademik — Presto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/custom.css" />
+</head>
+<body class="min-h-screen bg-slate-100">
+  <nav class="bg-white border-b px-6 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-5 text-sm font-semibold">
+      <a href="/dashboard.html" class="text-slate-600 hover:text-slate-900">Dashboard</a>
+      <a href="/kelas.html" class="text-slate-600 hover:text-slate-900">Kelas & Absensi</a>
+      <a href="/manajemen.html" class="text-blue-600">Manajemen</a>
+    </div>
+    <div class="flex items-center gap-3 text-sm">
+      <span id="nav-user-name" class="text-slate-700 font-medium"></span>
+      <button onclick="doLogout()" class="text-rose-600 font-semibold">Keluar</button>
+    </div>
+  </nav>
+
+  <main class="max-w-5xl mx-auto p-6 space-y-8">
+    <!-- PANEL PEMBUATAN AKUN DOSEN & MAHASISWA -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-2xl font-extrabold text-slate-900">Panel Pembuatan Akun (Admin)</h1>
+          <p class="text-xs text-slate-500">Buat akun login baru untuk Dosen atau Mahasiswa, reset kata sandi, dan atur status aktif.</p>
+        </div>
+        <select id="filter-acc-role" onchange="loadAccountsPanel()" class="px-3 py-1.5 border rounded-xl text-xs font-semibold bg-white">
+          <option value="">Semua Akun</option>
+          <option value="dosen">Dosen</option>
+          <option value="mahasiswa">Mahasiswa</option>
+        </select>
+      </div>
+
+      <form id="account-form" class="bg-white p-4 rounded-2xl border grid sm:grid-cols-6 gap-2">
+        <select id="a-role" onchange="toggleAccountSemester()" class="px-3 py-2 border rounded-xl text-sm bg-white">
+          <option value="mahasiswa">Mahasiswa</option>
+          <option value="dosen">Dosen</option>
+        </select>
+        <input id="a-id" type="text" required pattern="[0-9]{6,20}" placeholder="NIM / NIP" class="px-3 py-2 border rounded-xl text-sm" />
+        <input id="a-name" type="text" required minlength="2" placeholder="Nama Lengkap" class="sm:col-span-2 px-3 py-2 border rounded-xl text-sm" />
+        <input id="a-semester" type="number" min="1" max="14" value="5" placeholder="Sem" class="px-3 py-2 border rounded-xl text-sm" />
+        <div class="flex gap-2">
+          <input id="a-password" type="password" required minlength="4" placeholder="Password" class="w-full px-3 py-2 border rounded-xl text-sm" />
+          <button type="submit" class="px-4 py-2 bg-emerald-600 text-white rounded-xl text-sm font-semibold shrink-0">Buat Akun</button>
+        </div>
+      </form>
+      <div id="account-list" class="bg-white rounded-2xl border divide-y p-4 text-sm">Memuat...</div>
+    </section>
+
+    <!-- PENETAPAN MATA KULIAH DOSEN -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900">Penetapan Mata Kuliah</h2>
+          <p class="text-xs text-slate-500">Tetapkan mata kuliah ke dosen pengampu.</p>
+        </div>
+        <label class="text-xs font-semibold flex items-center gap-2">
+          <input id="toggle-deleted-course" type="checkbox" onchange="loadCoursesAdmin()" /> Arsip Matkul
+        </label>
+      </div>
+      <form id="course-form" class="bg-white p-4 rounded-2xl border grid sm:grid-cols-5 gap-2">
+        <input id="c-code" type="text" required placeholder="Kode (IF304)" class="px-3 py-2 border rounded-xl text-sm uppercase" />
+        <input id="c-name" type="text" required placeholder="Nama Mata Kuliah" class="sm:col-span-2 px-3 py-2 border rounded-xl text-sm" />
+        <select id="c-lecturer" required class="px-3 py-2 border rounded-xl text-sm bg-white"></select>
+        <div class="flex gap-2">
+          <input id="c-room" type="text" required placeholder="Ruang" class="w-full px-3 py-2 border rounded-xl text-sm" />
+          <input id="c-meeting" type="text" value="Pertemuan 1" class="hidden" />
+          <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded-xl text-sm font-semibold shrink-0">Assign</button>
+        </div>
+      </form>
+      <div id="course-list" class="bg-white rounded-2xl border divide-y p-4 text-sm">Memuat...</div>
+    </section>
+
+    <!-- DATA MASTER DOSEN -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-extrabold text-slate-900">Data Master Dosen</h2>
+        <label class="text-xs font-semibold flex items-center gap-2">
+          <input id="toggle-deleted-dosen" type="checkbox" onchange="loadLecturersAdmin()" /> Arsip Dosen
+        </label>
+      </div>
+      <div id="lecturer-list" class="bg-white rounded-2xl border divide-y p-4 text-sm">Memuat...</div>
+    </section>
+
+    <!-- DATA MASTER MAHASISWA -->
+    <section class="space-y-4">
+      <div class="flex items-center justify-between">
+        <h2 class="text-lg font-extrabold text-slate-900">Data Master Mahasiswa</h2>
+        <label class="text-xs font-semibold flex items-center gap-2">
+          <input id="toggle-deleted-mhs" type="checkbox" onchange="loadStudents()" /> Arsip Mahasiswa
+        </label>
+      </div>
+      <div id="student-list" class="bg-white rounded-2xl border divide-y p-4 text-sm">Memuat...</div>
+    </section>
+  </main>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/manajemen.js"></script>
+</body>
+</html>

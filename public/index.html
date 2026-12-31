@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — Presto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/custom.css" />
+</head>
+<body class="min-h-screen bg-slate-100 flex items-center justify-center p-4">
+  <div class="bg-white w-full max-w-md rounded-2xl shadow-lg border border-slate-200 p-8">
+    <h1 class="text-2xl font-extrabold text-slate-900">Presto</h1>
+    <p class="text-sm text-slate-500 mb-6">Masuk ke Sistem Absensi Mahasiswa</p>
+    <form id="login-form" class="space-y-4">
+      <div>
+        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">NIM / NIP</label>
+        <input id="id-input" type="text" required pattern="[0-9]{6,20}" placeholder="Contoh: 462025611079" class="w-full px-3.5 py-2.5 border rounded-xl text-sm" />
+      </div>
+      <div>
+        <label class="block text-xs font-semibold uppercase text-slate-600 mb-1">Kata Sandi</label>
+        <input id="pass-input" type="password" required minlength="4" class="w-full px-3.5 py-2.5 border rounded-xl text-sm" />
+      </div>
+      <button id="btn-login" type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2.5 rounded-xl">Masuk</button>
+    </form>
+  </div>
+  <script src="/js/api.js"></script>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('btn-login');
+      btn.disabled = true; btn.textContent = 'Memproses...';
+      try {
+        const res = await API.post('/api/auth/login', {
+          id: document.getElementById('id-input').value.trim(),
+          password: document.getElementById('pass-input').value.trim()
+        });
+        localStorage.setItem('presto_token', res.token);
+        window.location.href = res.user.role === 'admin' ? '/manajemen.html' : '/dashboard.html';
+      } catch (err) {
+        showToast(err.message, 'error');
+      } finally {
+        btn.disabled = false; btn.textContent = 'Masuk';
+      }
+    });
+  </script>
+</body>
+</html>

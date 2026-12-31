@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard — Presto</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/custom.css" />
+</head>
+<body class="min-h-screen bg-slate-100">
+  <nav class="bg-white border-b px-6 h-14 flex items-center justify-between">
+    <div class="flex items-center gap-5 text-sm font-semibold">
+      <a href="/dashboard.html" class="text-blue-600">Dashboard</a>
+      <a href="/kelas.html" class="text-slate-600 hover:text-slate-900">Kelas & Absensi</a>
+      <a href="/manajemen.html" class="text-slate-600 hover:text-slate-900">Manajemen</a>
+    </div>
+    <div class="flex items-center gap-3 text-sm">
+      <span id="nav-user-name" class="text-slate-700 font-medium"></span>
+      <button onclick="doLogout()" class="text-rose-600 font-semibold">Keluar</button>
+    </div>
+  </nav>
+  <main class="max-w-5xl mx-auto p-6 space-y-6">
+    <h1 class="text-2xl font-extrabold text-slate-900">Dashboard Ringkasan</h1>
+    <div class="grid sm:grid-cols-4 gap-4">
+      <div id="stat-students-card" class="bg-white p-5 rounded-2xl border">
+        <div class="text-xs font-semibold text-slate-500 uppercase">Mahasiswa Aktif</div>
+        <div id="stat-students" class="text-3xl font-extrabold mt-2">...</div>
+      </div>
+      <div id="stat-lecturers-card" class="bg-white p-5 rounded-2xl border">
+        <div class="text-xs font-semibold text-slate-500 uppercase">Dosen Aktif</div>
+        <div id="stat-lecturers" class="text-3xl font-extrabold mt-2">...</div>
+      </div>
+      <div id="stat-courses-card" class="bg-white p-5 rounded-2xl border">
+        <div class="text-xs font-semibold text-slate-500 uppercase">Total Mata Kuliah</div>
+        <div id="stat-courses" class="text-3xl font-extrabold mt-2">...</div>
+      </div>
+      <div class="bg-white p-5 rounded-2xl border">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-2">Hari Libur 2026</div>
+        <div id="holidays-box" class="text-sm text-slate-500 animate-pulse">Memuat...</div>
+      </div>
+    </div>
+  </main>
+  <script src="/js/api.js"></script>
+  <script src="/js/auth.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
