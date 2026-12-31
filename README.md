@@ -1,4 +1,4 @@
-# Presto — Sistem Absen Mahasiswa Berbasis QR Code (v5)
+# Presto — Sistem Absen Mahasiswa Berbasis QR Code 
 
 Pemisahan peran yang rapi antara **Admin**, **Dosen**, dan **Mahasiswa**, dilengkapi **Panel Pembuatan Akun** oleh Admin agar setiap dosen dan mahasiswa punya kredensial login sendiri:
 - **Admin (`manajemen.html`)**:
