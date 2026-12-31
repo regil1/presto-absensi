@@ -11,7 +11,7 @@ Pemisahan peran yang rapi antara **Admin**, **Dosen**, dan **Mahasiswa**, dileng
 ## Akun Awal (diatur di `.env`)
 - **Admin**: `199001012015041001` / `admin123`
 - **Dosen 1 (seed)**: `198204152008012004` / `dosen123`
-- **Dosen 2 (seed)**: `198809122014031002` / `dosen123`
+- **Dosen 2 (seed)**: `198809122014031002` / `dosen1234`
 - **Mahasiswa (seed)**: `462025611079` / `mhs123`
 
 ## Cara Menjalankan
